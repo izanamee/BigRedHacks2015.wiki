@@ -147,3 +147,27 @@ exposing and forwarding
 * __How may I quickly validate the tools provisioned in the image baselines?__
 
   This [gist](https://gist.github.com/gasserk/155d7cb10705b316b3f5) provides an example.  
+
+* __How do I run Tomcat on my chosen JDK?__
+
+  Let's say you want to run Tomcat8 on JDK8.  Open a terminal on the headless or desktop guest and follow
+  these steps:
+  * Set the JDK version: `sudo update-java-alternatives -s java-8-oracle && java -version`
+  * Switch to the Tomcat home directory: `cd /usr/share/apache-tomcat-8.0.24`
+  * Edit conf/tomcat-users.xml, e.g. `sudo vim conf/tomcat-users.xml`
+  * Add an administrative users role node (with username and password attributes) to the 
+    tomcat-users section, e.g. `<user username="admin" password="yourpasswordhere" roles="manager-gui"/>`
+  * Start Tomcat: `sudo bin/startup.sh`
+  * You should see the following output
+
+    ```
+    Using CATALINA_BASE:   /usr/share/apache-tomcat-8.0.24
+    Using CATALINA_HOME:   /usr/share/apache-tomcat-8.0.24
+    Using CATALINA_TMPDIR: /usr/share/apache-tomcat-8.0.24/temp
+    Using JRE_HOME:        /usr
+    Using CLASSPATH:       /usr/share/apache-tomcat-8.0.24/bin/bootstrap.jar:/usr/share/apache-tomcat-8.0.24/bin/tomcat-juli.jar
+    **Tomcat started.**
+```
+  * If you are on the desktop image, you may now browse to the manager on the listener port defined in conf/server.xml: http://localhost:8080/manager
+  * Follow the instructions above on exposing the port to the host in the Vagrantfile if you want to be able to 
+    use a host web browser
