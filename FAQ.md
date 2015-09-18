@@ -33,6 +33,19 @@
   SCRIPT
   ```
 
+  For example, to install an alternate editor like atom:
+
+  ```
+  script = <<SCRIPT
+    add-apt-repository ppa:webupd8team/atom && \
+    apt-get update && \
+    apt-get install atom
+  SCRIPT
+  ```
+  You may need give the command `vagrant provision` from the host directory containing 
+  Vagrantfile to run the provisioning.  (This is a convenient way to iterate on 
+  guest provisioning.)
+
 * __I would like to run my Izanamee virtual machine behind a proxy__
 
   Vagrant supports a very rich eco-system of plugins to be able to extend the
@@ -171,3 +184,4 @@ exposing and forwarding
   * If you are on the desktop image, you may now browse to the manager on the listener port defined in conf/server.xml: http://localhost:8080/manager
   * Follow the instructions above on exposing the port to the host in the Vagrantfile if you want to be able to 
     use a host web browser
+
