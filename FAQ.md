@@ -80,7 +80,8 @@
   host machine__
 
   You should include the following line in your Vagrantfile for each port you are 
-exposing and forwarding
+exposing and forwarding.  If you already have vagrant running and you would like
+the change to take affect, use `vagrant reload` from the host command prompt.
 
   ```
   vb.customize ['modifyvm', :id, '--natpf1', '"tomcat,tcp,,8080,,8080"']`
